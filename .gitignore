@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite3
+credenciales.json
+respaldos/
+respaldos_antes_de_cambios_*/
+*.xlsx
+*.xlsm
+*.pdf
+*firebase-adminsdk*.json
+*firebase-adminsdk*.json
+*firebase-adminsdk*.json

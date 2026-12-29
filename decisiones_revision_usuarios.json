@@ -1,0 +1,420 @@
+{
+  "AG-001": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-002": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-004": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-005": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-007": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-008": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-009": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-012": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-013": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-014": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-016": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-017": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-018": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-019": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-020": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-022": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-023": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-026": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-029": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-030": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-035": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-036": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-037": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-038": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-040": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-045": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-052": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-055": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-057": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-058": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-059": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-061": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-062": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-063": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-064": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-065": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-066": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-069": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-072": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-073": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-074": {
+    "decision": "consumo",
+    "detalle": "Cobrar por consumo: C$17 por m3, minimo 10 m3 (C$170)",
+    "aplicada": true
+  },
+  "AG-003": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-006": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-010": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-011": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-021": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-024": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-025": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-027": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-033": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-034": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-039": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-041": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-042": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-043": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-044": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-046": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-047": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-048": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-050": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-051": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-053": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-054": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-067": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-070": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-075": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-076": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-077": {
+    "decision": "fija_170",
+    "detalle": "Cuota fija C$170 mensual",
+    "monto_centavos": 17000,
+    "aplicada": true
+  },
+  "AG-015": {
+    "decision": "especial_fija",
+    "detalle": "Tarifa fija C$300.00 mensual",
+    "monto_centavos": 30000,
+    "aplicada": true
+  },
+  "AG-028": {
+    "decision": "especial_fija",
+    "detalle": "Tarifa fija C$340.00 mensual",
+    "monto_centavos": 34000,
+    "aplicada": true
+  },
+  "AG-031": {
+    "decision": "especial_fija",
+    "detalle": "Tarifa fija C$255.00 mensual",
+    "monto_centavos": 25500,
+    "aplicada": true
+  },
+  "AG-032": {
+    "decision": "especial_fija",
+    "detalle": "Tarifa fija C$255.00 mensual",
+    "monto_centavos": 25500,
+    "aplicada": true
+  },
+  "AG-060": {
+    "decision": "especial_fija",
+    "detalle": "Tarifa fija C$100.00 mensual",
+    "monto_centavos": 10000,
+    "aplicada": true
+  },
+  "AG-049": {
+    "decision": "exento",
+    "detalle": "Exento: no facturar servicio",
+    "aplicada": true
+  },
+  "AG-056": {
+    "decision": "cobrar_desde",
+    "detalle": "Usuario nuevo: empieza a pagar desde diciembre 2026 (cuota fija C$170)",
+    "desde": "2026-12",
+    "aplicada": true
+  },
+  "AG-068": {
+    "decision": "suspendido",
+    "detalle": "Sigue cortado: no facturar nuevas; conserva deuda historica C$1,530",
+    "aplicada": true
+  },
+  "AG-071": {
+    "decision": "suspendido",
+    "detalle": "Sigue cortado: no facturar",
+    "aplicada": true
+  }
+}

@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>Agua Potable El Hatillo · Sistema de gestión</title>
+  <script src="/static/js/theme.js?v=3"></script>
+  <script src="/static/js/csrf.js?v=1"></script>
+  <link rel="stylesheet" href="/static/css/app.css?v=4">
+</head>
+
+<body class="auth-pendiente">
+
+  <div id="pantallaLogin" class="login-screen hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitulo">
+    <button type="button" class="btn-tema login-tema" data-toggle-tema aria-label="Cambiar a modo oscuro"
+      title="Cambiar a modo oscuro">
+      <svg class="icono-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+      </svg>
+      <svg class="icono-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+      </svg>
+    </button>
+    <form class="login-card" id="formLogin" novalidate>
+      <div class="login-brand">
+        <span class="brand-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.7c-3.2 3.6-6 6.9-6 10.3a6 6 0 0 0 12 0c0-3.4-2.8-6.7-6-10.3z" />
+          </svg></span>
+        <div><strong>Agua Potable</strong><small>El Hatillo</small></div>
+      </div>
+      <h2 id="loginTitulo">Iniciar sesión</h2>
+      <p class="login-sub">Ingresa con tu cuenta de administrador u operador.</p>
+      <label class="field">Usuario<input type="text" id="loginUsuario" name="usuario" autocomplete="username" autocapitalize="none"
+          spellcheck="false"></label>
+      <label class="field">Contraseña<input id="loginClave" name="clave" type="password"
+          autocomplete="current-password"></label>
+      <button type="submit" id="loginEntrar">Entrar al sistema</button>
+      <p class="login-error" id="loginMensaje" aria-live="polite"></p>
+      <p class="login-pie">Acceso restringido al personal autorizado</p>
+    </form>
+  </div>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="barraLateral" aria-label="Menú principal">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.7c-3.2 3.6-6 6.9-6 10.3a6 6 0 0 0 12 0c0-3.4-2.8-6.7-6-10.3z" />
+          </svg></span>
+        <div><strong>Agua Potable</strong><small>El Hatillo</small></div>
+      </div>
+      <nav class="sidebar-nav" aria-label="Secciones del sistema">
+        <p class="nav-group">Principal</p>
+        <button type="button" class="nav-item" data-tab="panel" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="1.5" />
+            <rect x="14" y="3" width="7" height="5" rx="1.5" />
+            <rect x="14" y="12" width="7" height="9" rx="1.5" />
+            <rect x="3" y="16" width="7" height="5" rx="1.5" />
+          </svg>
+          Inicio
+        </button>
+        <button type="button" class="nav-item" data-tab="usuarios">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          Usuarios
+        </button>
+        <button type="button" class="nav-item" data-tab="lecturas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.7c-3.2 3.6-6 6.9-6 10.3a6 6 0 0 0 12 0c0-3.4-2.8-6.7-6-10.3z" />
+            <path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5" />
+          </svg>
+          Lecturas mensuales
+        </button>
+        <p class="nav-group">Facturación y cobros</p>
+        <button type="button" class="nav-item" data-tab="tarifas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+            <circle cx="7" cy="7" r="1.5" />
+          </svg>
+          Tarifas
+        </button>
+        <button type="button" class="nav-item" data-tab="facturacion" data-solo-admin>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <path d="M14 2v6h6" />
+            <path d="M8 13h8M8 17h8M8 9h2" />
+          </svg>
+          Facturación
+        </button>
+        <button type="button" class="nav-item" data-tab="recibos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="2" />
+            <path d="M2 10h20" />
+          </svg>
+          Cobros y pagos
+        </button>
+        <button type="button" class="nav-item" data-tab="historial">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 8v4M12 16h.01" />
+            <circle cx="12" cy="12" r="9" />
+          </svg>
+          Morosidad
+        </button>
+        <button type="button" class="nav-item" data-tab="suspensiones">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M18.36 6.64a9 9 0 1 1-12.73 0" />
+            <path d="M12 2v10" />
+          </svg>
+          Suspensión y reconexión
+        </button>
+        <p class="nav-group">Análisis y sistema</p>
+        <button type="button" class="nav-item" data-tab="reportes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 20V10M12 20V4M6 20v-6" />
+          </svg>
+          Reportes
+        </button>
+        <button type="button" class="nav-item" data-tab="ingresos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+          </svg>
+          Ingresos y gastos
+        </button>
+        <button type="button" class="nav-item" data-tab="administradores" data-solo-admin>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          Administración
+        </button>
+        <button type="button" class="nav-item" data-tab="configuraciones">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          Configuraciones
+        </button>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="estado-linea"><span class="punto"></span> Sistema en línea</span>
+        <span>Agua Potable El Hatillo · 2026</span>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button type="button" class="btn-menu" id="btnMenu" aria-label="Abrir menú de navegación">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <div class="topbar-titulo">
+          <h1 id="tituloPagina">Inicio</h1>
+          <p id="subtituloPagina">Resumen general del sistema</p>
+        </div>
+        <div class="topbar-centro">
+          <label class="busqueda-global" for="busquedaGlobal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="busquedaGlobal" type="search" placeholder="Buscar usuario o código..." autocomplete="off">
+          </label>
+        </div>
+        <div class="topbar-usuario">
+          <span class="chip-periodo" id="chipPeriodo" title="Periodo de trabajo">Diciembre 2026</span>
+          <button type="button" class="btn-icono" id="btnNotif" aria-label="Notificaciones" aria-haspopup="true" aria-expanded="false" title="Notificaciones">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 1 0-12 0v3.2a2 2 0 0 1-.6 1.4L4 17h5"/><path d="M9 17a3 3 0 0 0 6 0"/></svg>
+            <span class="notif-dot hidden" id="notifDot"></span>
+          </button>
+          <button type="button" class="btn-tema" data-toggle-tema aria-label="Cambiar a modo oscuro"
+            title="Cambiar a modo oscuro">
+            <svg class="icono-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+            <svg class="icono-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+          <span class="divisor-topbar" aria-hidden="true"></span>
+          <button type="button" class="perfil-trigger" id="btnPerfil" aria-haspopup="true" aria-expanded="false" aria-label="Abrir menú de usuario">
+            <span class="chip-rol" id="chipRol">Administrador</span>
+            <span class="avatar" id="avatarUsuario" aria-hidden="true">A</span>
+            <span class="usuario-info">
+              <strong id="nombreUsuario">Administrador local</strong>
+              <small id="detalleUsuario">Acceso local sin contraseña</small>
+            </span>
+            <svg class="perfil-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="menu-flotante hidden" id="menuPerfil" role="menu" aria-label="Menú de usuario">
+            <div class="menu-perfil-cabecera">
+              <strong id="menuPerfilNombre">Administrador local</strong>
+              <span id="menuPerfilUsuario" class="muted">@admin</span>
+            </div>
+            <div class="menu-perfil-datos">
+              <div><span>Rol</span><strong id="menuPerfilRol">Administrador</strong></div>
+              <div><span>Último acceso</span><strong id="menuPerfilAcceso">—</strong></div>
+              <div><span>Sesión</span><strong id="menuPerfilSesion">Acceso local</strong></div>
+            </div>
+            <div class="menu-perfil-acciones">
+              <button type="button" class="menu-accion" id="menuIrAdmin" data-ir="administradores">Cuentas y contraseñas</button>
+              <button type="button" class="menu-accion peligro hidden" id="btnSalir">Cerrar sesión</button>
+            </div>
+          </div>
+          <div class="menu-flotante menu-notif hidden" id="menuNotif" role="menu" aria-label="Notificaciones">
+            <div class="menu-perfil-cabecera">
+              <strong>Notificaciones</strong>
+              <span class="muted" id="notifResumen">Sin avisos pendientes</span>
+            </div>
+            <ul class="notif-lista" id="notifLista"></ul>
+          </div>
+        </div>
+      </header>
+
+      <main class="contenido">
+
+              <section class="tab" id="panel">
+        <div class="inicio-cabecera">
+          <div>
+            <p class="inicio-eyebrow">Panel administrativo</p>
+            <h2 class="inicio-titulo">Sistema de Cobro y Control de Agua Potable de El Hatillo</h2>
+            <p class="muted" id="inicioFecha">Cargando fecha...</p>
+          </div>
+          <div class="inicio-cabecera-acciones">
+            <span class="chip-periodo chip-periodo-grande" id="inicioPeriodoChip">Diciembre 2026</span>
+          </div>
+        </div>
+
+        <div class="stats stats-inicio">
+          <div class="stat stat-acento"><span>Total de usuarios</span><strong id="panelUsuariosTotal">0</strong><small>Registrados en el sistema</small></div>
+          <div class="stat stat-acento ac-exito"><span>Usuarios activos</span><strong id="panelActivos">0</strong><small id="panelActivosSub">Con servicio activo</small></div>
+          <div class="stat stat-acento ac-alerta"><span>Usuarios suspendidos</span><strong id="panelSuspendidos">0</strong><small id="panelSuspendidosSub">Con servicio suspendido</small></div>
+          <div class="stat stat-acento ac-info"><span>Facturas del mes</span><strong id="panelFacturasMes">0</strong><small id="panelFacturadoSub">Generadas en el mes actual</small></div>
+          <div class="stat stat-acento ac-exito"><span>Facturas pagadas</span><strong id="panelFacturasPagadas">0</strong><small>Completamente pagadas</small></div>
+          <div class="stat stat-acento ac-peligro"><span>Facturas pendientes</span><strong id="panelFacturasPendientes">0</strong><small id="panelFacturasPendientesSub">Con saldo pendiente</small></div>
+          <div class="stat stat-acento ac-info"><span>Total facturado</span><strong id="panelFacturado">C$0.00</strong><small id="panelFacturadoMesSub">Monto facturado en el mes</small></div>
+          <div class="stat stat-acento ac-exito"><span>Total recaudado</span><strong id="panelRecaudado">C$0.00</strong><small id="panelRecaudadoSub">Dinero recibido en el mes</small></div>
+          <div class="stat stat-acento ac-peligro"><span>Dinero pendiente</span><strong id="panelDeuda">C$0.00</strong><small id="panelDeudaSub">Monto total pendiente de cobro</small></div>
+          <div class="stat stat-acento ac-neutro"><span>Gastos del mes</span><strong id="panelGastos">C$0.00</strong><small id="panelGastosSub">Sin registros de gastos</small></div>
+          <div class="stat stat-acento"><span>Saldo de caja</span><strong id="panelSaldoCaja">C$0.00</strong><small id="panelSaldoCajaSub">Ingresos − gastos del mes</small></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Accesos rápidos</h3>
+              <p class="muted">Acciones frecuentes del sistema</p>
+            </div>
+          </div>
+          <div class="accesos-rapidos">
+            <button type="button" class="acceso-btn" id="accesoNuevoUsuario"><span class="acceso-icono ac-azul" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><span><strong>Registrar nuevo usuario</strong><small>Alta de suscriptor</small></span></button>
+            <button type="button" class="acceso-btn" data-ir="lecturas"><span class="acceso-icono ac-cian" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.7c-3.2 3.6-6 6.9-6 10.3a6 6 0 0 0 12 0c0-3.4-2.8-6.7-6-10.3z"/><path d="M9 14h6M12 11v6"/></svg></span><span><strong>Registrar lectura mensual</strong><small>Consumo de medidor</small></span></button>
+            <button type="button" class="acceso-btn" data-ir="facturacion"><span class="acceso-icono ac-verde" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6M12 12v6"/></svg></span><span><strong>Generar factura</strong><small>Facturación del periodo</small></span></button>
+            <button type="button" class="acceso-btn" data-ir="recibos"><span class="acceso-icono ac-ambar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><span><strong>Registrar pago</strong><small>Cobro y recibo</small></span></button>
+            <button type="button" class="acceso-btn" data-ir="historial"><span class="acceso-icono ac-rojo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></span><span><strong>Consultar morosos</strong><small>Deudas pendientes</small></span></button>
+          </div>
+          <p class="msg muted" id="accesoRapidoNota" aria-live="polite"></p>
+        </div>
+
+        <div class="graficos-grid">
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Recaudación mensual</h3><p class="muted">Últimos 12 meses (pagos reales)</p></div>
+            </div>
+            <div class="grafico-wrap" id="graficoRecaudacion"><p class="muted grafico-vacio">Cargando...</p></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Consumo mensual de agua</h3><p class="muted">Metros cúbicos registrados por lecturas</p></div>
+            </div>
+            <div class="grafico-wrap" id="graficoConsumo"><p class="muted grafico-vacio">Cargando...</p></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Ingresos y gastos</h3><p class="muted">Comparación mensual (gastos: sin registros)</p></div>
+            </div>
+            <div class="grafico-wrap" id="graficoIngresosGastos"><p class="muted grafico-vacio">Cargando...</p></div>
+            <div class="grafico-leyenda"><span><i class="leyenda-dot" style="background:#0e7490"></i>Ingresos</span><span><i class="leyenda-dot" style="background:#94a3b8"></i>Gastos</span></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Distribución de usuarios</h3><p class="muted">Activos, suspendidos e inactivos</p></div>
+            </div>
+            <div class="grafico-wrap grafico-wrap-dona" id="graficoUsuarios"><p class="muted grafico-vacio">Cargando...</p></div>
+            <div class="grafico-leyenda" id="leyendaUsuarios"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Deudores principales</h3><p class="muted">Usuarios con mayor saldo pendiente</p></div>
+              <button type="button" class="secundario btnPeque" data-ir="historial">Ver todos</button>
+            </div>
+            <div class="scroll">
+              <table class="tabla-mini">
+                <thead>
+                  <tr><th>Código</th><th>Usuario</th><th>Meses</th><th style="text-align:right">Deuda</th></tr>
+                </thead>
+                <tbody id="panelDeudores"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Lecturas del mes</h3><p class="muted" id="panelLecturasTexto">Cargando...</p></div>
+              <button type="button" class="secundario btnPeque" data-ir="lecturas">Ir a lecturas</button>
+            </div>
+            <div class="progreso"><div id="panelProgreso"></div></div>
+            <p class="texto-pequeno" id="panelProgresoTexto"></p>
+            <p class="muted texto-pequeno" style="margin-top:10px"><span id="panelLecturas">0</span> lecturas pendientes · <span id="panelLecturasSub">0 sin lectura inicial · 0 registradas este mes</span></p>
+            <ul class="lista-simple" id="panelPendientes"></ul>
+          </div>
+        </div>
+
+        <div class="card card-nota-inicio">
+          <p class="muted texto-pequeno" id="panelNotaDatos">Datos calculados en tiempo real desde la base SQLite local. Los gastos y saldo de caja usan los movimientos registrados; si no hay módulo de gastos, se muestran en cero.</p>
+          <p class="muted texto-pequeno">Cuentas activas: <strong id="panelCuentas">0</strong> <span id="panelCuentasSub"></span></p>
+        </div>
+      </section>
+
+
+            <section class="tab hidden" id="usuarios">
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <h3>Usuarios</h3>
+              <p class="muted">Administración de usuarios del servicio de agua potable.</p>
+            </div>
+            <div class="toolbar-acciones">
+              <button type="button" class="subnav-btn activo" data-subtab="u-lista">Lista de usuarios</button>
+              <button type="button" class="subnav-btn" data-subtab="u-registrar" id="btnNuevoUsuario" data-solo-admin>Registrar usuario</button>
+              <button type="button" class="subnav-btn" data-subtab="u-expediente">Expediente del usuario</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="u-lista" class="subtab">
+          <div class="card">
+            <div class="toolbar">
+              <div>
+                <h3>Lista de usuarios</h3>
+                <p class="muted" id="estadoLista">Cargando usuarios...</p>
+              </div>
+              <div class="toolbar-acciones">
+                <input id="buscarUsuario" placeholder="Buscar por nombre o código" aria-label="Buscar usuario" autocomplete="off">
+                <select id="filtroEstadoUsuarios" aria-label="Filtrar por estado">
+                  <option value="">Todos los estados</option>
+                  <option value="activo">Activos</option>
+                  <option value="suspendido">Suspendidos</option>
+                  <option value="inactivo">Inactivos</option>
+                </select>
+                <select id="filtroComunidad" aria-label="Filtrar por comunidad">
+                  <option value="">Todas las comunidades</option>
+                </select>
+                <select id="filtroMedidor" aria-label="Filtrar por medidor">
+                  <option value="">Medidor: todos</option>
+                  <option value="1">Con medidor</option>
+                  <option value="0">Sin medidor</option>
+                </select>
+                <select id="ordenUsuarios" aria-label="Ordenar usuarios">
+                  <option value="codigo">Ordenar por código</option>
+                  <option value="nombre">Ordenar por nombre</option>
+                </select>
+              </div>
+            </div>
+            <div class="scroll">
+              <table class="usuarios-tabla">
+                <thead>
+                  <tr><th>Código</th><th>Nombre completo</th><th>Comunidad</th><th>Teléfono</th><th>Tipo de servicio</th><th>Medidor</th><th>Estado</th><th>Acciones</th></tr>
+                </thead>
+                <tbody id="tablaUsuarios"></tbody>
+              </table>
+            </div>
+            <div class="pager">
+              <span id="infoPagina"></span>
+              <div class="pager-botones">
+                <button type="button" class="secundario" id="paginaAnterior">Anterior</button>
+                <button type="button" class="secundario" id="paginaSiguiente">Siguiente</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="u-registrar" class="subtab hidden">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3 id="formUsuarioTitulo">Registrar usuario</h3>
+                <p class="muted" id="formUsuarioSub">Registra un nuevo usuario del servicio. Los campos de medidor se muestran solo cuando aplica.</p>
+              </div>
+            </div>
+            <form id="formUsuario" novalidate>
+              <input type="hidden" id="usuarioEditandoCodigo" value="">
+              <div class="form-seccion-titulo">Datos personales</div>
+              <div class="form-grid">
+                <label class="field">Código del usuario<input id="nuevoUsuarioCodigo" placeholder="AG-078" autocomplete="off"><small class="muted">Se genera automáticamente; puedes ajustarlo si hace falta.</small></label>
+                <label class="field">Nombre completo *<input id="nuevoUsuarioNombre" placeholder="Nombre y apellidos" autocomplete="off" required></label>
+                <label class="field">Número de cédula<input id="nuevoUsuarioCedula" placeholder="001-000000-0000X" autocomplete="off"></label>
+                <label class="field">Número de teléfono<input id="nuevoUsuarioTelefono" placeholder="8888-8888" autocomplete="off"></label>
+                <label class="field field-full">Dirección<input id="nuevoUsuarioDireccion" placeholder="Dirección o referencia" autocomplete="off"></label>
+                <label class="field">Comunidad / sector<input id="nuevoUsuarioComunidad" placeholder="Ej.: El Hatillo" autocomplete="off"></label>
+                <label class="field">Fecha de registro<input id="nuevoUsuarioFechaRegistro" type="date"></label>
+              </div>
+              <div class="form-seccion-titulo">Datos del servicio</div>
+              <div class="form-grid">
+                <label class="field">Tipo de servicio<select id="nuevoUsuarioTipoServicio"><option value="Doméstico">Doméstico</option><option value="Comercial">Comercial</option><option value="Institucional">Institucional</option><option value="Público">Público</option><option value="Otro">Otro</option></select></label>
+                <label class="field">Estado del servicio<select id="nuevoUsuarioEstado"><option value="activo">Activo</option><option value="suspendido">Suspendido</option><option value="inactivo">Inactivo</option></select></label>
+                <label class="field">Fecha de conexión<input id="nuevoUsuarioFechaConexion" type="date"></label>
+                <label class="field">¿Tiene medidor?<select id="nuevoUsuarioMedidor"><option value="1">Sí</option><option value="0">No</option></select></label>
+                <label class="field">Tipo de tarifa<select id="nuevoUsuarioTarifa"><option value="normal">Por consumo (normal)</option><option value="minima">Cuota fija C$170</option><option value="especial">Tarifa fija especial</option><option value="exento">Exento</option></select></label>
+                <label class="field hidden" id="campoNuevoEspecial">Importe especial (C$)<input id="nuevoUsuarioEspecial" type="number" min="0" step="0.01" placeholder="Ej.: 300.00"></label>
+                <label class="field">Inicio de cobro (opcional)<input id="nuevoUsuarioInicio" type="month"></label>
+              </div>
+              <div id="bloqueMedidor">
+                <div class="form-seccion-titulo">Datos del medidor</div>
+                <div class="form-grid">
+                  <label class="field">Número de medidor<input id="nuevoUsuarioNumeroMedidor" placeholder="Ej.: M-001" autocomplete="off"></label>
+                  <label class="field">Fecha de instalación<input id="nuevoUsuarioFechaInstalacion" type="date"></label>
+                </div>
+
+                <div class="form-seccion-titulo">Información de lectura inicial</div>
+                <p class="muted texto-pequeno" id="notaLecturaInicial">La lectura inicial se registra al crear el usuario (si se indica). Para usuarios existentes, la lectura inicial se administra aquí con autorización.</p>
+                <div class="form-grid">
+                  <label class="field">Tiene medidor<input id="infoTieneMedidor" readonly></label>
+                  <label class="field">Lectura inicial actual<input id="lecturaInicialActual" readonly placeholder="Sin registro"></label>
+                  <label class="field">Fecha lectura inicial actual<input id="fechaLecturaInicialActual" readonly placeholder="Sin registro"></label>
+                  <label class="field">Nueva lectura inicial<input id="nuevoUsuarioLecturaInicial" type="number" min="0" step="1" placeholder="Solo si aplica"></label>
+                  <label class="field">Fecha nueva lectura inicial<input id="nuevoUsuarioFechaLecturaInicial" type="date"></label>
+                  <label class="field field-full hidden" id="bloqueMotivoLecturaInicial">Motivo del cambio (obligatorio al modificar lectura inicial existente)<input id="motivoCambioLecturaInicial" placeholder="Explique por qué se corrige la lectura inicial"></label>
+                </div>
+                <p class="msg muted" id="avisoImpactoLecturaInicial" aria-live="polite"></p>
+              </div>
+              <label class="field field-full" style="margin-top:12px">Observaciones<input id="nuevoUsuarioObs" placeholder="Notas internas (opcional)"></label>
+              <p class="msg" id="mensajeNuevoUsuario" aria-live="polite"></p>
+              <div class="dialogo-acciones" style="justify-content:flex-start">
+                <button type="submit" id="guardarUsuario">Guardar usuario</button>
+                <button type="button" class="secundario" id="cancelarUsuario">Cancelar / limpiar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div id="u-expediente" class="subtab hidden">
+          <div class="card">
+            <div class="toolbar">
+              <div>
+                <h3>Expediente del usuario</h3>
+                <p class="muted">Ficha individual con información personal, servicio, consumo, facturación y pagos.</p>
+              </div>
+              <div class="toolbar-acciones">
+                <select id="expedienteUsuario" aria-label="Seleccionar usuario para expediente"></select>
+                <button type="button" class="secundario" id="btnAbrirEditarDesdeExpediente" data-solo-admin>Editar usuario</button>
+              </div>
+            </div>
+            <p class="msg" id="estadoExpediente" aria-live="polite"></p>
+          </div>
+          <div id="expedienteContenido" class="hidden">
+            <div class="grid-2">
+              <div class="card">
+                <h3>A. Información personal</h3>
+                <div class="ficha-datos" id="expPersonal"></div>
+              </div>
+              <div class="card">
+                <h3>B. Información del servicio</h3>
+                <div class="ficha-datos" id="expServicio"></div>
+              </div>
+            </div>
+            <div class="card">
+              <h3>C. Historial de consumo</h3>
+              <p class="muted">Lecturas registradas en la base de datos (no se duplican ni se modifican desde aquí).</p>
+              <div class="scroll">
+                <table class="tabla-mini">
+                  <thead><tr><th>Periodo</th><th>Fecha</th><th>Lectura anterior</th><th>Lectura actual</th><th>Consumo (m³)</th></tr></thead>
+                  <tbody id="expLecturas"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <h3>D. Historial de facturación</h3>
+              <div class="scroll">
+                <table class="tabla-mini">
+                  <thead><tr><th>Factura</th><th>Periodo</th><th>Monto</th><th>Estado</th><th>Saldo pendiente</th></tr></thead>
+                  <tbody id="expFacturas"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <h3>E. Historial de pagos</h3>
+              <div class="scroll">
+                <table class="tabla-mini">
+                  <thead><tr><th>Fecha</th><th>Comprobante</th><th>Monto pagado</th><th>Método / tipo</th></tr></thead>
+                  <tbody id="expPagos"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <h3>F. Estado de cuenta</h3>
+              <div class="stats">
+                <div class="stat"><span>Total facturado</span><strong id="expTotalFacturado">C$0.00</strong></div>
+                <div class="stat"><span>Total pagado</span><strong id="expTotalPagado">C$0.00</strong></div>
+                <div class="stat"><span>Saldo pendiente</span><strong id="expSaldoPendiente">C$0.00</strong></div>
+                <div class="stat"><span>Facturas vencidas</span><strong id="expVencidas">0</strong></div>
+              </div>
+              <p class="muted texto-pequeno" id="expCuentaNota" style="margin-top:10px"></p>
+            </div>
+            <div class="card">
+              <h3>G. Historial del servicio</h3>
+              <p class="muted">Suspensiones, reconexiones y cambios administrativos.</p>
+              <div id="expServicioHistorial" class="muted texto-pequeno">Sin registros de cambios administrativos por ahora. El estado actual del servicio se muestra en la sección B.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+            <section class="tab hidden" id="lecturas">
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <h3>Lecturas mensuales</h3>
+              <p class="muted">Registro y control de lecturas de medidores. La lectura inicial se administra en <strong>Usuarios → Editar usuario</strong>.</p>
+            </div>
+            <div class="toolbar-acciones">
+              <button type="button" class="subnav-btn activo" data-subtab="l-registrar">Registrar lectura</button>
+              <button type="button" class="subnav-btn" data-subtab="l-pendientes">Lecturas pendientes</button>
+              <button type="button" class="subnav-btn" data-subtab="l-historial">Historial de lecturas</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="l-registrar" class="subtab">
+          <div class="card" id="cardLecturaMensual">
+            <h3>Registrar lectura mensual</h3>
+            <p class="muted">Selecciona el usuario con medidor. La lectura anterior se obtiene automáticamente (última lectura mensual o lectura inicial).</p>
+            <div class="form-grid">
+              <label class="field">Mes
+                <select id="lecturaMes">
+                  <option value="01">Enero</option><option value="02">Febrero</option><option value="03">Marzo</option>
+                  <option value="04">Abril</option><option value="05">Mayo</option><option value="06">Junio</option>
+                  <option value="07">Julio</option><option value="08">Agosto</option><option value="09">Septiembre</option>
+                  <option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
+                </select>
+              </label>
+              <label class="field">Año<input type="number" id="lecturaAnio" min="2020" max="2100" step="1"></label>
+              <label class="field">Usuario (con medidor)<select id="usuarioLecturaMensual"></select></label>
+              <label class="field">Código del usuario<input id="lecturaCodigo" readonly></label>
+              <label class="field">Nombre del usuario<input id="lecturaNombre" readonly></label>
+              <label class="field">Comunidad<input id="lecturaComunidad" readonly></label>
+              <label class="field">Lectura anterior<input type="number" id="lecturaAnteriorMensual" readonly></label>
+              <label class="field">Lectura actual<input type="number" id="lecturaActualMensual" min="0" step="1"></label>
+              <label class="field">Consumo (m³)<input id="lecturaConsumo" readonly placeholder="Se calcula automáticamente"></label>
+              <label class="field">Fecha de lectura<input type="date" id="fechaLecturaMensual"></label>
+              <label class="field field-full">Observaciones<input id="lecturaObservaciones" placeholder="Opcional"></label>
+            </div>
+            <div class="row" style="margin-top:14px">
+              <button type="button" id="calcularLecturaMensual">Calcular consumo</button>
+              <button type="button" id="guardarLecturaMensual" class="secundario" disabled>Guardar lectura mensual</button>
+              <button type="button" id="imprimirVista" class="secundario" disabled>Imprimir vista previa</button>
+            </div>
+            <p id="resultadoLecturaMensual" class="msg" aria-live="polite"></p>
+            <p id="notaImpresion" class="msg muted">La impresión es una vista previa, no un recibo de pago.</p>
+          </div>
+        </div>
+
+        <div id="l-pendientes" class="subtab hidden">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Lecturas pendientes</h3>
+                <p class="muted" id="resumenLecturasTabla">Cargando...</p>
+              </div>
+              <div class="toolbar-acciones">
+                <label class="texto-pequeno" for="periodoLecturasTabla">Periodo</label>
+                <input type="month" id="periodoLecturasTabla" aria-label="Periodo de lecturas">
+                <input id="buscarLecturaPendiente" placeholder="Buscar por código o nombre" aria-label="Buscar">
+                <select id="filtroComunidadLectura" aria-label="Comunidad"><option value="">Todas las comunidades</option></select>
+                <select id="filtroEstadoLectura" aria-label="Estado">
+                  <option value="">Todos los estados</option>
+                  <option value="pendiente">Pendiente</option>
+                  <option value="registrada">Registrada</option>
+                  <option value="sin_inicial">Falta lectura inicial</option>
+                  <option value="inactivo">Inactivo</option>
+                </select>
+                <button type="button" class="secundario btnPeque" id="actualizarLecturasTabla">Actualizar</button>
+              </div>
+            </div>
+            <div class="stats" style="margin-bottom:10px">
+              <div class="stat"><span>Total con medidor</span><strong id="lecTotal">0</strong></div>
+              <div class="stat"><span>Registradas</span><strong id="lecRegistradas">0</strong></div>
+              <div class="stat"><span>Pendientes</span><strong id="lecPendientes">0</strong></div>
+              <div class="stat"><span>Avance</span><strong id="lecAvance">0%</strong></div>
+            </div>
+            <div class="scroll scroll-alto">
+              <table class="lecturas-tabla">
+                <thead>
+                  <tr>
+                    <th>Código</th><th>Nombre</th><th>Comunidad</th><th>Última lectura</th><th>Fecha</th><th>Este mes</th><th>Estado</th><th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaLecturasPendientes"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="l-historial" class="subtab hidden">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Historial de lecturas</h3>
+                <p class="muted">Consulta lecturas registradas por usuario, mes y año.</p>
+              </div>
+              <div class="toolbar-acciones">
+                <select id="histLecturaUsuario"><option value="">Todos los usuarios</option></select>
+                <select id="histLecturaMes"><option value="">Mes (todos)</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select>
+                <input type="number" id="histLecturaAnio" placeholder="Año" min="2020" max="2100" style="width:110px">
+                <button type="button" class="secundario btnPeque" id="btnHistLecturas">Consultar</button>
+              </div>
+            </div>
+            <p class="msg muted" id="estadoHistLecturas"></p>
+            <div class="scroll scroll-alto">
+              <table class="lecturas-tabla">
+                <thead><tr><th>Código</th><th>Nombre</th><th>Mes</th><th>Año</th><th>Lectura anterior</th><th>Lectura actual</th><th>Consumo</th><th>Fecha</th><th>Observaciones</th></tr></thead>
+                <tbody id="tablaHistLecturas"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<section class="tab hidden" id="facturacion">
+          <div class="card">
+            <h3>Generar facturas del mes</h3>
+            <p class="muted">Genera las facturas de cuota fija y tarifa especial de los usuarios activos. Los usuarios
+              con medidor pagan por consumo y se facturan al registrar su lectura en la sección Lecturas.</p>
+            <div class="row">
+              <label class="field">Periodo<input type="month" id="periodoFacturacion" min="2026-12"></label>
+              <button type="button" id="previewFacturacion" class="secundario">Vista previa</button>
+              <button type="button" id="generarFacturacion" disabled>Generar facturas</button>
+            </div>
+            <p id="mensajeFacturacion" class="msg" aria-live="polite"></p>
+            <div class="stats" id="statsFacturacion"></div>
+            <p class="muted">La vista previa no escribe en la base. Al generar solo se crean las facturas de cuota fija y
+              tarifa especial que aún no existan para el periodo; si se repite, no se duplican.</p>
+          </div>
+          <div class="card">
+            <div class="toolbar">
+              <div>
+                <h3>Detalle del periodo</h3>
+                <p class="muted" id="notaFacturacion">Elige un periodo y pulsa «Vista previa».</p>
+              </div>
+              <div class="toolbar-acciones">
+                <label class="field">Filtrar detalle
+                  <select id="filtroFacturacion" aria-label="Filtrar detalle de facturación">
+                    <option value="todos">Todos los usuarios</option>
+                    <option value="por_generar">Por generar</option>
+                    <option value="generada">Ya generadas</option>
+                    <option value="pendiente_lectura">Pendientes de lectura</option>
+                    <option value="sin_lectura_inicial">Sin lectura inicial</option>
+                    <option value="no_facturables">Exentos, suspendidos o aún no cobran</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <div class="scroll scroll-alto">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Tarifa</th>
+                    <th class="col-num">Importe</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaFacturacion"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab hidden" id="historial">
+          <div class="stats stats-mb">
+            <div class="stat stat-acento ac-peligro"><span>Deuda total de la cartera</span><strong
+                id="historialCartera">...</strong><small id="historialCarteraSub"></small></div>
+            <div class="stat stat-acento ac-alerta"><span>Usuarios con deuda</span><strong
+                id="historialDeudores">...</strong><small id="historialDeudoresSub"></small></div>
+            <div class="stat stat-acento ac-exito"><span>Pagos registrados este mes</span><strong
+                id="historialPagosMes">...</strong><small id="historialPagosMesSub"></small></div>
+          </div>
+          <div class="card">
+            <div class="toolbar">
+              <div>
+                <h3>Usuarios con deuda</h3>
+                <p class="muted">Haz clic en un usuario para ver su estado de cuenta mes por mes.</p>
+              </div>
+              <div class="toolbar-acciones">
+                <input type="search" id="buscarDeudor" placeholder="Buscar deudor por nombre o código" aria-label="Buscar deudor"
+                  autocomplete="off">
+              </div>
+            </div>
+            <div class="scroll scroll-alto">
+              <table class="deudores-tabla">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Estado</th>
+                    <th>Meses pendientes</th>
+                    <th class="col-num">Deuda total</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaDeudores"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Consultar usuario</h3>
+            <p class="muted">También puedes consultar a cualquier usuario, aunque no tenga deuda.</p>
+            <div class="row">
+              <label class="field">Usuario<select id="historialUsuario"></select></label>
+              <button type="button" id="historialConsultar">Consultar historial</button>
+            </div>
+            <p id="estadoHistorial" class="msg" aria-live="polite"></p>
+          </div>
+          <div id="panelHistorial" class="hidden">
+            <div class="card">
+              <h3 id="historialTitulo">Estado de cuenta del usuario</h3>
+              <div class="stats">
+                <div class="stat">Total facturado<strong id="historialFacturado">...</strong></div>
+                <div class="stat bien">Pagado<strong id="historialPagado">...</strong></div>
+                <div class="stat alerta">Deuda pendiente<strong id="historialPendiente">...</strong></div>
+                <div class="stat">Meses pendientes<strong id="historialMesesPendientes">...</strong></div>
+              </div>
+              <p class="msg muted" id="historialResumenTexto"></p>
+              <p class="notice hidden" id="historialDerecho"></p>
+            </div>
+            <div class="card">
+              <h3>Detalle mes por mes</h3>
+              <p class="muted">Los meses con nota histórica no tienen factura ni deuda. El botón «Aviso» imprime el
+                estado de cuenta del mes seleccionado. En los meses con saldo pendiente, «Pagar» abre Cobros y pagos
+                con ese usuario y ese mes seleccionados; el pago solo se guarda al pulsar «Registrar pago».</p>
+              <div class="scroll">
+                <table class="tablaHistorial">
+                  <thead>
+                    <tr>
+                      <th>Periodo</th>
+                      <th>Importe</th>
+                      <th>Pagado</th>
+                      <th>Saldo</th>
+                      <th>Estado</th>
+                      <th>Último pago</th>
+                      <th>Nota</th>
+                      <th>Acción</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tablaHistorial"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab hidden" id="recibos">
+          <div class="card cobro-intro">
+            <div class="card-head">
+              <div>
+                <h3>Cobros y pagos</h3>
+                <p class="muted">Sigue los pasos en orden. Los pagos solo se guardan al pulsar «Registrar pago». Imprimir o reimprimir nunca registra dinero.</p>
+              </div>
+              <div class="cobro-ancho">
+                <label class="field">Ancho de impresión térmica
+                  <select id="cobAnchoImpresion">
+                    <option value="80">80 mm</option>
+                    <option value="58">58 mm</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <p id="recEstado" class="msg" aria-live="polite"></p>
+          </div>
+
+          <div class="cobro-pasos">
+            <div class="card cobro-paso" id="pasoCobro1">
+              <div class="paso-num" aria-hidden="true">1</div>
+              <div class="paso-cuerpo">
+                <h4>Buscar usuario</h4>
+                <p class="muted">Escribe el código o nombre para filtrar la lista y selecciona el usuario.</p>
+                <div class="form-grid">
+                  <label class="field">Buscar por código o nombre
+                    <input id="cobBuscarUsuario" type="search" placeholder="Ej.: AG-001 o María" autocomplete="off">
+                  </label>
+                  <label class="field">Usuario
+                    <select id="recUsuario"><option value="">Selecciona usuario</option></select>
+                  </label>
+                  <label class="field">Periodo del servicio
+                    <input id="recPeriodo" type="month">
+                  </label>
+                </div>
+                <div class="cobro-acciones">
+                  <button type="button" id="cobConsultar">Consultar usuario</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card cobro-paso" id="pasoCobro2">
+              <div class="paso-num" aria-hidden="true">2</div>
+              <div class="paso-cuerpo">
+                <h4>Información del usuario</h4>
+                <div id="cobInfoUsuario" class="cobro-resumen muted">Selecciona un usuario y pulsa «Consultar usuario».</div>
+              </div>
+            </div>
+
+            <div class="card cobro-paso" id="pasoCobro3">
+              <div class="paso-num" aria-hidden="true">3</div>
+              <div class="paso-cuerpo">
+                <h4>Lectura anterior</h4>
+                <div id="cobLecturaAnterior" class="cobro-resumen muted">Sin datos. Consulta un usuario.</div>
+              </div>
+            </div>
+
+            <div class="card cobro-paso" id="pasoCobro4">
+              <div class="paso-num" aria-hidden="true">4</div>
+              <div class="paso-cuerpo">
+                <h4>Introducir lectura actual</h4>
+                <p class="muted">Disponible para usuarios con medidor verificado y sin factura en el periodo elegido.</p>
+                <div class="form-grid">
+                  <label class="field">Lectura actual (m³)
+                    <input id="cobLecturaActual" type="number" min="0" step="1" inputmode="numeric" placeholder="Ej.: 125" disabled>
+                  </label>
+                  <label class="field">Fecha de lectura
+                    <input id="cobFechaLectura" type="date" disabled>
+                  </label>
+                  <label class="field field-full">Observaciones (opcional)
+                    <input id="cobObservaciones" type="text" maxlength="200" placeholder="Notas de la lectura" disabled>
+                  </label>
+                </div>
+                <div class="cobro-acciones">
+                  <button type="button" id="cobCalcular" class="secundario" disabled>Calcular consumo e importe</button>
+                </div>
+                <p id="cobLecturaMsg" class="msg" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="card cobro-paso" id="pasoCobro5">
+              <div class="paso-num" aria-hidden="true">5</div>
+              <div class="paso-cuerpo">
+                <h4>Consumo calculado</h4>
+                <div class="cobro-resultado" id="cobConsumo">—</div>
+              </div>
+            </div>
+
+            <div class="card cobro-paso" id="pasoCobro6">
+              <div class="paso-num" aria-hidden="true">6</div>
+              <div class="paso-cuerpo">
+                <h4>Importe calculado</h4>
+                <div class="cobro-resultado" id="cobImporte">—</div>
+              </div>
+            </div>
+
+            <div class="card cobro-paso" id="pasoCobro7">
+              <div class="paso-num" aria-hidden="true">7</div>
+              <div class="paso-cuerpo">
+                <h4>Guardar y generar factura</h4>
+                <p class="muted" id="cobFacturaEstado">Primero calcula el consumo y el importe.</p>
+                <div class="cobro-acciones">
+                  <button type="button" id="cobGuardarFactura" disabled>Guardar lectura y generar factura</button>
+                </div>
+                <p id="cobFacturaMsg" class="msg" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="card cobro-paso" id="pasoCobro8">
+              <div class="paso-num" aria-hidden="true">8</div>
+              <div class="paso-cuerpo">
+                <h4>Registrar pago si corresponde</h4>
+                <div id="cobFacturaInfo" class="cobro-resumen muted">Sin factura pendiente para cobrar.</div>
+                <div class="form-grid">
+                  <label class="field">Factura a pagar
+                    <select id="cobFacturaPago" disabled><option value="">Sin facturas pendientes</option></select>
+                  </label>
+                  <label class="field">Importe recibido (C$)
+                    <input id="cobImportePago" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" disabled>
+                  </label>
+                </div>
+                <div class="cobro-acciones">
+                  <button type="button" id="cobRegistrarPago" disabled>Registrar pago</button>
+                </div>
+                <p id="cobPagoMsg" class="msg" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="card cobro-paso" id="pasoCobro9">
+              <div class="paso-num" aria-hidden="true">9</div>
+              <div class="paso-cuerpo">
+                <h4>Vista previa de aviso de cobro</h4>
+                <p class="muted">El aviso muestra la factura guardada y el saldo pendiente. No acredita pago.</p>
+                <div class="cobro-acciones">
+                  <button type="button" id="cobVerAviso" class="secundario" disabled>Preparar aviso de cobro</button>
+                </div>
+                <div id="cobPreviewAviso" class="cobro-preview muted">Sin aviso para mostrar.</div>
+              </div>
+            </div>
+
+            <div class="card cobro-paso" id="pasoCobro10">
+              <div class="paso-num" aria-hidden="true">10</div>
+              <div class="paso-cuerpo">
+                <h4>Vista previa de recibo de pago</h4>
+                <p class="muted">El recibo solo está disponible después de registrar un pago o seleccionar un pago existente.</p>
+                <div class="form-grid">
+                  <label class="field">Pagos registrados del usuario consultado
+                    <select id="cobPagoUsuario" disabled><option value="">Sin pagos registrados</option></select>
+                  </label>
+                </div>
+                <div class="cobro-acciones">
+                  <button type="button" id="cobVerPagoUsuario" class="secundario" disabled>Ver recibo del pago seleccionado</button>
+                  <button type="button" id="cobVerRecibo" class="secundario" disabled>Preparar recibo del último pago</button>
+                </div>
+                <div id="cobPreviewRecibo" class="cobro-preview muted">Sin pago registrado para mostrar.</div>
+              </div>
+            </div>
+
+            <div class="card cobro-paso" id="pasoCobro11">
+              <div class="paso-num" aria-hidden="true">11</div>
+              <div class="paso-cuerpo">
+                <h4>Seleccionar recibo</h4>
+                <div class="cobro-seleccion">
+                  <label class="opcion-recibo" for="cobSelAviso">
+                    <input type="radio" name="cobSeleccion" id="cobSelAviso" value="aviso" disabled>
+                    <span>Aviso de cobro <small id="cobSelAvisoTexto">(sin factura)</small></span>
+                  </label>
+                  <label class="opcion-recibo" id="cobOpcionRecibo" for="cobSelRecibo">
+                    <input type="radio" name="cobSeleccion" id="cobSelRecibo" value="recibo" disabled>
+                    <span>Recibo de pago <small id="cobSelReciboTexto">(sin pago registrado)</small></span>
+                  </label>
+                </div>
+                <p id="cobReciboAyuda" class="muted texto-pequeno">El recibo de pago se habilita solo cuando hay un pago válido registrado o seleccionado.</p>
+              </div>
+            </div>
+
+            <div class="card cobro-paso cobro-paso-final" id="pasoCobro12">
+              <div class="paso-num" aria-hidden="true">12</div>
+              <div class="paso-cuerpo">
+                <h4>Imprimir</h4>
+                <p class="muted">Se imprimirá únicamente el documento seleccionado. Imprimir no registra pagos.</p>
+                <div class="cobro-acciones">
+                  <button type="button" id="cobImprimir" disabled>IMPRIMIR</button>
+                </div>
+                <p id="cobImprimirAyuda" class="muted texto-pequeno">Selecciona un aviso o un recibo de pago válido para habilitar la impresión.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Últimos pagos registrados</h3>
+                <p class="muted">Pulsa «Ver recibo» para reimprimir un comprobante existente sin registrar otro pago.</p>
+              </div>
+              <button type="button" class="secundario btnPeque" id="actualizarPagos">Actualizar</button>
+            </div>
+            <div class="scroll">
+              <table class="pagos-tabla">
+                <thead>
+                  <tr>
+                    <th>Recibo</th>
+                    <th>Fecha</th>
+                    <th>Usuario</th>
+                    <th>Concepto</th>
+                    <th>Periodo</th>
+                    <th class="col-num">Importe</th>
+                    <th>Comprobante</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaPagosRecientes"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab hidden" id="administradores">
+          <p class="aviso-sistema hidden" id="avisoAuthInactiva">El inicio de sesión está desactivado en esta
+            instalación (AGUA_AUTH=0): esta PC entra como administrador local. Las cuentas que crees aquí se usarán
+            cuando actives AGUA_AUTH=1.</p>
+          <div class="card">
+            <h3>Nueva cuenta de acceso</h3>
+            <p class="muted">Crea cuentas para el personal. Los administradores pueden hacer todo; los operadores
+              registran lecturas, consultan historial y reciben pagos.</p>
+            <div class="row">
+              <label class="field">Usuario<input type="text" id="nuevoAdminUsuario" autocomplete="off"
+                  placeholder="Ej.: maria"></label>
+              <label class="field">Nombre completo<input type="text" id="nuevoAdminNombre" autocomplete="off"
+                  placeholder="Ej.: María López"></label>
+              <label class="field">Rol<select id="nuevoAdminRol">
+                  <option value="operador">Operador</option>
+                  <option value="admin">Administrador</option>
+                </select></label>
+              <label class="field">Contraseña<input id="nuevoAdminClave" type="password" autocomplete="new-password"
+                  placeholder="Mínimo 8 caracteres"></label>
+              <label class="field">Confirmar contraseña<input id="nuevoAdminClave2" type="password"
+                  autocomplete="new-password"></label>
+              <button type="button" id="crearAdmin">Crear cuenta</button>
+            </div>
+            <p class="msg" id="mensajeAdmin" aria-live="polite"></p>
+          </div>
+          <div class="card">
+            <h3>Cuentas de acceso</h3>
+            <p class="muted">Puedes cambiar el rol, activar o desactivar cuentas y restablecer contraseñas. Siempre debe
+              quedar al menos un administrador activo.</p>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Usuario</th>
+                    <th>Nombre</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                    <th>Último acceso</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaAdministradores"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card hidden" id="cardMiClave">
+            <h3>Cambiar mi contraseña</h3>
+            <p class="muted">Actualiza la contraseña de tu propia cuenta.</p>
+            <div class="row">
+              <label class="field">Contraseña actual<input id="miClaveActual" type="password"
+                  autocomplete="current-password"></label>
+              <label class="field">Nueva contraseña<input id="miClaveNueva" type="password" autocomplete="new-password"
+                  placeholder="Mínimo 8 caracteres"></label>
+              <label class="field">Confirmar contraseña nueva<input id="miClaveNueva2" type="password"
+                  autocomplete="new-password"></label>
+              <button type="button" id="cambiarMiClave">Cambiar contraseña</button>
+            </div>
+            <p class="msg" id="mensajeMiClave" aria-live="polite"></p>
+          </div>
+        </section>
+
+              <section class="tab hidden" id="tarifas">
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <h3>Tarifas</h3>
+              <p class="muted">Configuración real de tarifas del sistema. Los cambios se registran en historial y no alteran facturas ya emitidas.</p>
+            </div>
+            <div class="toolbar-acciones">
+              <button type="button" class="subnav-btn activo" data-subtab="t-config">Configuración</button>
+              <button type="button" class="subnav-btn" data-subtab="t-simulador">Simulador</button>
+              <button type="button" class="subnav-btn" data-subtab="t-historial">Historial</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="t-config" class="subtab">
+          <div class="stats">
+            <div class="stat"><span>Con medidor (precio por m³)</span><strong id="tPrecioM3">—</strong><small class="muted" id="tMinimoM3">—</small></div>
+            <div class="stat"><span>Sin medidor (cuota fija)</span><strong id="tSinMedidor">—</strong><small class="muted">Cuota mínima/fija</small></div>
+            <div class="stat"><span>Tarifa especial</span><strong>Por usuario</strong><small class="muted">Se define en el expediente</small></div>
+            <div class="stat"><span>Exento</span><strong>C$0.00</strong><small class="muted">Sin cobro</small></div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Actualizar tarifa con medidor</h3>
+              <p class="muted">Aplica a usuarios con tarifa por consumo. Los cambios afectan cálculos futuros, no facturas históricas.</p>
+              <div class="form-grid">
+                <label class="field">Precio por m³ (C$)<input id="tEditPrecioM3" type="number" min="0" step="0.01"></label>
+                <label class="field">Consumo mínimo (m³)<input id="tEditMinimoM3" type="number" min="0" step="1"></label>
+                <label class="field">Vigencia desde<input id="tEditVigenciaCon" type="date"></label>
+                <label class="field field-full">Motivo del cambio<input id="tMotivoCon" placeholder="Ej.: Ajuste aprobado por la junta"></label>
+              </div>
+              <div class="row" style="margin-top:12px">
+                <button type="button" class="secundario" id="tPreviewCon">Vista previa</button>
+                <button type="button" id="tGuardarCon" data-solo-admin>Guardar cambio</button>
+              </div>
+              <p class="msg" id="tMsgCon" aria-live="polite"></p>
+            </div>
+            <div class="card">
+              <h3>Actualizar tarifa sin medidor</h3>
+              <p class="muted">Cuota fija para usuarios sin medidor / cuota mínima.</p>
+              <div class="form-grid">
+                <label class="field">Importe mensual (C$)<input id="tEditSinMedidor" type="number" min="0" step="0.01"></label>
+                <label class="field">Vigencia desde<input id="tEditVigenciaSin" type="date"></label>
+                <label class="field field-full">Motivo del cambio<input id="tMotivoSin" placeholder="Ej.: Ajuste de cuota fija"></label>
+              </div>
+              <div class="row" style="margin-top:12px">
+                <button type="button" class="secundario" id="tPreviewSin">Vista previa</button>
+                <button type="button" id="tGuardarSin" data-solo-admin>Guardar cambio</button>
+              </div>
+              <p class="msg" id="tMsgSin" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Tarifas especiales / exentos</h3>
+            <p class="muted">Las tarifas especiales se asignan por usuario (Usuarios → Editar usuario / asignación de tarifa). Los exentos no generan cobro. Las facturas históricas no se modifican.</p>
+          </div>
+        </div>
+
+        <div id="t-simulador" class="subtab hidden">
+          <div class="card">
+            <h3>Simulador de cobro</h3>
+            <p class="muted">Cálculo informativo usando las tarifas reales configuradas. No guarda facturas ni pagos.</p>
+            <div class="form-grid">
+              <label class="field">Tipo de tarifa
+                <select id="simTipo">
+                  <option value="normal">Con medidor (consumo)</option>
+                  <option value="minima">Sin medidor (cuota fija)</option>
+                  <option value="especial">Especial</option>
+                  <option value="exento">Exento</option>
+                </select>
+              </label>
+              <label class="field">Consumo (m³)<input id="simConsumo" type="number" min="0" step="1" placeholder="Ej.: 7"></label>
+              <label class="field hidden" id="simEspecialWrap">Importe especial (C$)<input id="simEspecial" type="number" min="0" step="0.01"></label>
+            </div>
+            <div class="row" style="margin-top:12px">
+              <button type="button" id="btnSimular">Calcular</button>
+            </div>
+            <div id="simResultado" class="card" style="margin-top:12px;background:var(--fondo,#f8fafc)">
+              <p class="muted">Ingresa datos y pulsa Calcular.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="t-historial" class="subtab hidden">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Historial de cambios de tarifas</h3>
+                <p class="muted" id="tHistEstado">Cargando...</p>
+              </div>
+              <div class="toolbar-acciones">
+                <select id="tHistFiltro">
+                  <option value="">Todas las tarifas</option>
+                  <option value="con_medidor">Con medidor</option>
+                  <option value="sin_medidor">Sin medidor</option>
+                  <option value="especial">Especial</option>
+                  <option value="exento">Exento</option>
+                </select>
+                <button type="button" class="secundario btnPeque" id="btnTarifaHistorial">Actualizar</button>
+              </div>
+            </div>
+            <div class="scroll scroll-alto">
+              <table class="tabla-mini">
+                <thead><tr><th>Fecha cambio</th><th>Tarifa</th><th>Valor anterior</th><th>Valor nuevo</th><th>Vigencia</th><th>Responsable</th><th>Motivo</th></tr></thead>
+                <tbody id="tablaTarifasHistorial"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<section class="tab hidden" id="suspensiones">
+          <div class="stats stats-mb">
+            <div class="stat stat-acento ac-exito">
+              <span>Servicios activos</span>
+              <strong id="suspActivos">...</strong>
+              <small>Con suministro habilitado</small>
+            </div>
+            <div class="stat stat-acento ac-peligro">
+              <span>Servicios suspendidos</span>
+              <strong id="suspSuspendidos">...</strong>
+              <small>Sin facturación nueva</small>
+            </div>
+            <div class="stat stat-acento ac-alerta">
+              <span>Servicios inactivos</span>
+              <strong id="suspInactivos">...</strong>
+              <small>Baja temporal o definitiva</small>
+            </div>
+          </div>
+          <div class="card">
+            <div class="toolbar">
+              <div>
+                <h3>Control de suspensión y reconexión</h3>
+                <p class="muted">Revisa el estado de cada servicio y cambia entre activo o suspendido. Solo administradores pueden aplicar cambios.</p>
+              </div>
+              <div class="toolbar-acciones">
+                <input type="search" id="buscarSuspension" placeholder="Buscar usuario o código" aria-label="Buscar usuario para suspensión" autocomplete="off">
+                <select id="filtroSuspension" aria-label="Filtrar por estado del servicio">
+                  <option value="suspendido">Suspendidos</option>
+                  <option value="activo">Activos</option>
+                  <option value="inactivo">Inactivos</option>
+                  <option value="">Todos</option>
+                </select>
+              </div>
+            </div>
+            <p class="msg" id="mensajeSuspension" aria-live="polite"></p>
+            <div class="scroll scroll-alto">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Usuario</th>
+                    <th>Estado actual</th>
+                    <th class="col-num">Deuda pendiente</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaSuspensiones"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab hidden" id="reportes">
+          <div class="stats stats-mb">
+            <div class="stat stat-acento">
+              <span>Total de usuarios</span>
+              <strong id="repUsuarios">...</strong>
+              <small id="repUsuariosSub">Cargando...</small>
+            </div>
+            <div class="stat stat-acento ac-peligro">
+              <span>Cartera en mora</span>
+              <strong id="repDeuda">...</strong>
+              <small id="repDeudaSub">Cargando...</small>
+            </div>
+            <div class="stat stat-acento ac-exito">
+              <span>Recaudado este mes</span>
+              <strong id="repRecaudado">...</strong>
+              <small id="repRecaudadoSub">Cargando...</small>
+            </div>
+          </div>
+          <div class="reportes-grid">
+            <div class="card">
+              <h3>Listado de usuarios</h3>
+              <p class="muted">Descarga todos los usuarios con medidor, tarifa, estado, inicio de cobro y deuda actual en formato CSV (compatible con Excel).</p>
+              <button type="button" id="btnExportarUsuarios">Descargar CSV</button>
+            </div>
+            <div class="card">
+              <h3>Reporte de morosidad</h3>
+              <p class="muted">Exporta únicamente los usuarios con saldo pendiente, meses adeudados y monto total de deuda.</p>
+              <button type="button" id="btnExportarMorosidad">Descargar CSV</button>
+            </div>
+            <div class="card">
+              <h3>Pagos recientes</h3>
+              <p class="muted">Exporta los pagos registrados más recientes con referencia, fecha, usuario, concepto, periodo e importe.</p>
+              <button type="button" id="btnExportarPagos">Descargar CSV</button>
+            </div>
+          </div>
+          <p class="msg" id="mensajeReportes" aria-live="polite"></p>
+        </section>
+
+        <section class="tab hidden" id="ingresos">
+          <p class="aviso-sistema">El registro de <strong>ingresos</strong> usa datos reales de la base activa. El módulo de <strong>gastos</strong> aún no tiene tabla en SQLite; si deseas registrar egresos (energía, reparaciones, cloro, etc.), puedes pedirme activarlo.</p>
+          <div class="stats stats-mb">
+            <div class="stat stat-acento ac-exito">
+              <span>Ingresos del mes</span>
+              <strong id="ingMesTotal">...</strong>
+              <small id="ingMesSub">Cargando...</small>
+            </div>
+            <div class="stat stat-acento ac-info">
+              <span>Facturado en el mes</span>
+              <strong id="ingFacturado">...</strong>
+              <small id="ingFacturadoSub">Cargando...</small>
+            </div>
+            <div class="stat stat-acento ac-alerta">
+              <span>Gastos del mes</span>
+              <strong>—</strong>
+              <small>Módulo de egresos pendiente de configurar</small>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Últimos ingresos registrados</h3>
+                <p class="muted">Pagos recibidos registrados en el sistema (máximo 15 más recientes).</p>
+              </div>
+              <button type="button" class="secundario btnPeque" id="actualizarIngresos">Actualizar</button>
+            </div>
+            <div class="scroll">
+              <table class="pagos-tabla">
+                <thead>
+                  <tr>
+                    <th>Recibo</th>
+                    <th>Fecha</th>
+                    <th>Usuario</th>
+                    <th>Concepto</th>
+                    <th>Periodo</th>
+                    <th class="col-num">Importe</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaIngresosRecientes"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab hidden" id="configuraciones">
+          <div class="grid-2">
+            <div class="card">
+              <h3>Apariencia</h3>
+              <p class="muted">Elige el tema visual del sistema. La preferencia se guarda en este navegador.</p>
+              <div class="tema-opciones">
+                <button type="button" class="secundario" id="btnTemaClaro">Modo claro</button>
+                <button type="button" class="secundario" id="btnTemaOscuro">Modo oscuro</button>
+              </div>
+              <p class="msg muted" id="configTemaActual"></p>
+            </div>
+            <div class="card">
+              <h3>Seguridad y acceso</h3>
+              <p class="muted">Estado actual del control de sesiones en esta instalación.</p>
+              <ul class="lista-simple">
+                <li><span>Inicio de sesión (<code>AGUA_AUTH</code>)</span><strong id="configAuthEstado">...</strong></li>
+                <li><span>Usuario actual</span><strong id="configUsuarioActual">...</strong></li>
+                <li><span>Cuenta</span><strong id="configCuentaActual">...</strong></li>
+                <li><span>Rol</span><strong id="configRolActual">...</strong></li>
+                <li><span>Último acceso</span><strong id="configUltimoAcceso">...</strong></li>
+              </ul>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Información del sistema</h3>
+            <p class="muted">Comunidad de Agua Potable El Hatillo · Sistema de gestión local.</p>
+            <ul class="lista-simple">
+              <li><span>Impresión térmica</span><strong>58 mm / 80 mm (avisos y recibos)</strong></li>
+              <li><span>Fuente de tarifas</span><strong>tarifas.py</strong></li>
+              <li><span>Base de datos</span><strong>SQLite local</strong></li>
+            </ul>
+          </div>
+        </section>
+      </main>
+      <footer class="pie">Comunidad de Agua Potable El Hatillo · Sistema de gestión</footer>
+    </div>
+  </div>
+
+  <dialog id="dialogoClave" class="dialogo dialogo-sm" aria-labelledby="dialogoClaveTitulo">
+    <form id="formClaveReset" class="dialogo-contenido" method="dialog">
+      <h3 id="dialogoClaveTitulo">Restablecer contraseña</h3>
+      <p id="dialogoClaveTexto">Define una contraseña nueva de al menos 8 caracteres.</p>
+      <label class="field">Nueva contraseña<input id="resetClaveNueva" type="password"
+          autocomplete="new-password"></label>
+      <label class="field">Confirmar contraseña<input id="resetClaveNueva2" type="password"
+          autocomplete="new-password"></label>
+      <p class="msg" id="resetClaveMensaje" aria-live="polite"></p>
+      <div class="dialogo-acciones">
+        <button type="button" class="secundario" id="resetClaveCancelar">Cancelar</button>
+        <button type="submit" id="resetClaveGuardar">Guardar contraseña</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="avisoFlotante" class="toast" role="status" aria-live="polite"></div>
+
+  <article id="impresion" aria-label="Comprobante imprimible de lectura">
+    <div class="recibo">
+      <div class="recibo-cabecera">
+        <h2>AGUA POTABLE EL HATILLO</h2>
+        <p>Comprobante de lectura y cálculo</p><small>Documento informativo · No acredita pago</small>
+      </div>
+      <div class="recibo-linea"><strong>Usuario</strong><span id="printUser"></span></div>
+      <div class="recibo-linea"><strong>Periodo y fecha</strong><span id="printPeriodo"></span></div>
+      <div class="recibo-linea"><strong>Lecturas y consumo</strong><span id="printLectura"></span></div>
+      <div class="recibo-total"><strong>Detalle del cobro</strong>
+        <p id="printTotal"></p>
+      </div>
+      <div class="recibo-pie">
+        <p id="printTime"></p>
+        <p>Vista previa. El pago no ha sido registrado.</p>
+      </div>
+    </div>
+  </article>
+
+  <section id="zonaImpresion" aria-hidden="true">
+    <article id="docAviso" class="doc-thermal"></article>
+    <article id="docRecibo" class="doc-thermal"></article>
+  </section>
+
+  <script src="/static/js/app.js?v=4"></script>
+  <script src="/static/js/recibos.js?v=4"></script>
+  <script src="/static/js/facturacion.js?v=3"></script>
+  <script src="/static/js/admin.js?v=2"></script>
+  <script src="/static/js/ui-extra.js?v=1"></script>
+</body>
+
+</html>
